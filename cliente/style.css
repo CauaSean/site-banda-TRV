@@ -492,3 +492,116 @@ footer {
   border-top: 1px solid var(--line);
 }
 
+/* ==========================================================================
+   Merch Interativo & Checkout Modal
+   ========================================================================== */
+.size-selector-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.size-pill {
+  flex: 1;
+  min-width: 50px;
+  padding: 6px 8px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: 700 15px var(--disp);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.size-pill:hover:not([disabled]) {
+  border-color: var(--gold);
+}
+
+.size-pill.selected {
+  border-color: var(--gold);
+  background: rgba(232, 191, 69, 0.15);
+  color: var(--gold);
+}
+
+.size-pill.out-of-stock {
+  opacity: 0.35;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+.size-pill .stock-hint {
+  font-size: 10px;
+  font-family: var(--type);
+  font-weight: normal;
+  opacity: 0.85;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 8, 10, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: var(--bg);
+  border: 2px solid var(--gold);
+  max-width: 500px;
+  width: 100%;
+  padding: 28px;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 30px;
+  color: var(--mute);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: var(--red);
+}
+
+.form-group {
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font: 400 13px var(--type);
+  color: var(--mute);
+  margin-bottom: 4px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: 400 15px var(--body);
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: var(--gold);
+}
+
+

@@ -1,0 +1,48 @@
+# ==============================================================================
+# .gitignore — Torre de Rádio de Varsóvia (Front + Java Backend)
+# ==============================================================================
+
+# Compilação e Artefatos do Maven
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Arquivos de IDEs (IntelliJ IDEA, Eclipse, VS Code, NetBeans)
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.vscode/
+.project
+.classpath
+.settings/
+bin/
+nbproject/
+
+# Arquivos de Upload e Dados Locais
+uploads/
+**/uploads/*
+!**/uploads/.gitkeep
+postgres_data/
+
+# Arquivos de Configuração Sensíveis / Variáveis de Ambiente
+.env
+*.local
+**/application-secret.properties
+
+# Logs do Sistema e Aplicação
+*.log
+logs/
+
+# Arquivos do Sistema Operacional (Windows / macOS / Linux)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
+
