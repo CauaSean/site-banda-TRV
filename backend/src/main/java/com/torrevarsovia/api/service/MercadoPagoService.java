@@ -16,7 +16,7 @@ import java.util.UUID;
 @Service
 public class MercadoPagoService {
 
-    @Value("${app.mercadopago.access-token}")
+    @Value("${mercadopago.access-token:${app.mercadopago.access-token:}}")
     private String accessToken;
 
     @Value("${app.mercadopago.notification-url}")

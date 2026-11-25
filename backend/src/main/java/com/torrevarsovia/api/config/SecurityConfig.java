@@ -44,6 +44,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/checkout/**").permitAll()
                         .requestMatchers("/api/webhooks/**").permitAll()
                         .requestMatchers("/uploads/**").permitAll()
+                        .requestMatchers("/v1/payments/**").permitAll()
                         
                         // Endpoints Administrativos (Cadastro de produtos, upload de fotos e ajuste de estoque)
                         .requestMatchers("/api/admin/**").hasAuthority("ROLE_ADMIN")
