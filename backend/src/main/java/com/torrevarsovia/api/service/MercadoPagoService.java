@@ -71,18 +71,26 @@ public class MercadoPagoService {
                     .email(pedido.getClienteEmail())
                     .build();
 
+            // O Mercado Pago recusa auto_return quando a URL de sucesso é localhost/http.
+            boolean urlPublica = backUrlSuccess != null && backUrlSuccess.startsWith("https://")
+                    && !backUrlSuccess.contains("localhost") && !backUrlSuccess.contains("127.0.0.1");
+
             PreferenceRequest preferenceRequest = PreferenceRequest.builder()
                     .externalReference(pedido.getCodigoReferencia())
                     .items(items)
                     .payer(payer)
                     .backUrls(backUrls)
                     .notificationUrl(notificationUrl)
-                    .autoReturn("approved")
+                    .autoReturn(urlPublica ? "approved" : null)
                     .build();
 
             Preference preference = client.create(preferenceRequest);
             return new PreferenciaResultado(preference.getId(), preference.getInitPoint());
 
+        } catch (com.mercadopago.exceptions.MPApiException e) {
+            String detalhe = e.getApiResponse() != null ? e.getApiResponse().getContent() : e.getMessage();
+            log.error("Mercado Pago recusou a preferência (HTTP {}): {}", e.getStatusCode(), detalhe);
+            throw new NegocioException("Erro ao gerar link de pagamento no Mercado Pago: " + detalhe);
         } catch (Exception e) {
             log.error("Erro ao comunicar com Mercado Pago: {}", e.getMessage(), e);
             throw new NegocioException("Erro ao gerar link de pagamento no Mercado Pago: " + e.getMessage());

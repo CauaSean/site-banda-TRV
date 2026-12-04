@@ -41,7 +41,7 @@ public class DataInitializer implements CommandLineRunner {
             Produto camiseta01 = new Produto(
                     "Camiseta Oficial 01 - Torre de Varsóvia",
                     "Camiseta em algodão penteado 100% com o icônico mastro de rádio de Konstantynów.",
-                    new BigDecimal("79.90"),
+                    new BigDecimal("0.01"),
                     null
             );
 
